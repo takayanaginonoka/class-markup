@@ -531,6 +531,10 @@ code {
     z-index: 2;
 
     // TODO [4-2]: PC時のみ margin-top: rem(-140); margin-bottom: rem(-140); を追加しよう！
+    @include mq() {
+      margin-top: rem(-140);
+      margin-bottom: rem(-140);
+    }
 
     img {
       width: 100%;
@@ -565,6 +569,11 @@ code {
   margin-top: rem(16);
 
   // TODO [4-3]: position: relative; z-index: 2; width: 90%; margin: rem(-48) auto 0; で写真に食い込ませよう！
+  width: 90%;
+  margin: rem(-48) auto 0;
+  position: relative;
+  // z-indexはpositionと一緒に指定する
+  z-index: 2;
 
   h3 {
     color: $color-title;
@@ -579,7 +588,17 @@ code {
 // =================================================================
 .half-bg {
   padding: rem(72) 0;
+
   // TODO [4-4]: background: linear-gradient(to bottom, #e2e8f0 0%, #e2e8f0 50%, $color-white 50%, $color-white 100%); を設定しよう！
+  .half-bg-section {
+    padding: rem(64) 0;
+    // 上50%を薄いグレー、下50%を白にパキッと塗り分ける（ぼかし幅ゼロ）
+    background: linear-gradient(to bottom,
+        $color-bg-light 0%,
+        $color-bg-light 50%,
+        $color-white 50%,
+        $color-white 100%);
+  }
 
   &__inner {
     @include inner();
@@ -640,6 +659,11 @@ code {
     gap: rem(16);
 
     // TODO [4-5]: PC時のみ display: block; position: relative; aspect-ratio: 672 / 320; に切り替えよう！
+    @include mq() {
+      display: block;
+      position: relative;
+      aspect-ratio: 672 / 320;
+    }
   }
 
   &__card {
@@ -652,6 +676,31 @@ code {
     }
 
     // TODO [4-5]: PC時のみ position: absolute; width: 44%; にし、&:nth-child(1)〜(4) で座標を指定しよう！
+    @include mq() {
+      position: absolute;
+      width: 44%;
+
+      &:nth-child(1) {
+        top: 6%;
+        left: 2%;
+        z-index: 5;
+      }
+
+      &:nth-child(2) {
+        top: 0%;
+        right: 4%;
+      }
+
+      &:nth-child(3) {
+        bottom: 4%;
+        left: 14%;
+      }
+
+      &:nth-child(4) {
+        bottom: 4%;
+        right: 4%;
+      }
+    }
   }
 }
 
@@ -721,10 +770,14 @@ code {
   @include mq(md) {
     grid-template-columns: 5fr 7fr;
     // TODO [6-1]: align-items: start; を設定しよう！（これがないと sticky が効かない）
+    align-items: start;
   }
 
   &__side {
     // TODO [6-1]: PC時のみ position: sticky; top: rem(100); を設定しよう！
+    position: sticky;
+    // stickyにはtopの値が必要
+    top: rem(100);
   }
 
   &__main {
@@ -834,8 +887,9 @@ code {
   font-weight: 900;
   line-height: 1.2;
   color: $color-title;
-
   // TODO [7-2]: color: transparent; -webkit-text-stroke: 1.5px rgba($color-title, 0.45); を設定しよう！
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb($color-title, 0.25);
 }
 
 .marker {
