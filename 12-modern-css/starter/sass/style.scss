@@ -21,12 +21,23 @@ $color-bg: #f8fafc;
 }
 
 :root {
+  --color-bg: #fff;
+  --color-text: #{$color-text};
+
+  @media (prefers-color-scheme: dark) {
+    --color-bg: #{$color-title};
+    --color-text: #{$color-bg};
+  }
+
+  --space-section:#{rem(48)};
+
   // TODO [6-1 ②]: accent-color: $color-primary; を追加して標準フォーム部品の色を統一しよう
   scroll-padding-top: rem(80);
   --space-sec: #{rem(32)};
 
   @include mq() {
     --space-sec: #{rem(56)}; // [5-2 ②]
+    --space-section:#{rem(96)};
   }
 }
 
@@ -40,7 +51,7 @@ body {
   color: $color-text;
   font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
   line-height: 1.7;
-  background-color: $color-bg;
+  background-color: var(--color-bg);
 }
 
 // TODO [3-1 ③]: body:has(dialog[open]) { overflow: hidden; } を追加してモーダル表示中の背面スクロールを止めよう
@@ -126,6 +137,7 @@ code {
 
   &__title {
     margin-bottom: rem(12);
+    padding: var(--space-section) 0;
     color: $color-title;
     font-size: rem(15);
     font-weight: 700;
@@ -165,6 +177,8 @@ code {
   font-size: rem(14);
   font-weight: 700;
   cursor: pointer;
+
+
 }
 
 // =================================================================
@@ -314,7 +328,12 @@ code {
 //  4章: :is() / :where()
 // =================================================================
 .article {
+
   // TODO [4-1]: :is(h4, h5) で見出しの共通スタイルを1つにまとめよう
+  :is(h4, h5) {
+    margin-top: 2em;
+    line-height: 1.4;
+  }
 }
 
 // TODO [4-2]: :where(.base) :where(h4, p) を書いて .text-accent が勝つことを確認しよう
@@ -484,10 +503,27 @@ code {
 // TODO [練習3]: .ex-btn に --btn-bg / --btn-color を定義し、&--danger と &--ghost を作ろう
 
 .ex-btn {
+  --btn-bg: #{$color-primary};
+  --btn-color: #fff;
+  --btn-border-color:#{$color-primary};
   padding: 8px 16px;
-  border: 2px solid $color-primary;
+  border: 2px solid var(--btn-border-color);
   border-radius: 6px;
   font-size: rem(14);
   font-weight: 700;
   cursor: pointer;
+
+  background-color: var(--btn-bg);
+  color: var(--btn-color);
+
+  &--danger {
+    --btn-bg: #f00;
+    --btn-border-color: #f00;
+  }
+
+  &--ghost {
+    --btn-bg: #fff;
+    --btn-color:#{$color-primary};
+  }
+
 }

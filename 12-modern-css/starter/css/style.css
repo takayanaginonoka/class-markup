@@ -1,11 +1,23 @@
 @charset "UTF-8";
 :root {
+  --color-bg: #fff;
+  --color-text: #475569;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0f172a;
+    --color-text: #f8fafc;
+  }
+}
+:root {
+  --space-section:3rem;
   scroll-padding-top: 5rem;
   --space-sec: 2rem;
 }
 @media (width >= 700px) {
   :root {
     --space-sec: 3.5rem;
+    --space-section:6rem;
   }
 }
 
@@ -19,7 +31,7 @@ body {
   color: #475569;
   font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
   line-height: 1.7;
-  background-color: #f8fafc;
+  background-color: var(--color-bg);
 }
 
 body:has(.gnav.is-open) body:has(dialog[open]) {
@@ -99,6 +111,7 @@ code {
 }
 .box__title {
   margin-bottom: 0.75rem;
+  padding: var(--space-section) 0;
   color: #0f172a;
   font-size: 0.9375rem;
   font-weight: 700;
@@ -253,6 +266,11 @@ code {
   opacity: 0.9;
 }
 
+.article :is(h4, h5) {
+  margin-top: 2em;
+  line-height: 1.4;
+}
+
 .text-accent {
   color: #f97316;
 }
@@ -367,10 +385,23 @@ code {
 }
 
 .ex-btn {
+  --btn-bg: #2563eb;
+  --btn-color: #fff;
+  --btn-border-color:#2563eb;
   padding: 8px 16px;
-  border: 2px solid #2563eb;
+  border: 2px solid var(--btn-border-color);
   border-radius: 6px;
   font-size: 0.875rem;
   font-weight: 700;
   cursor: pointer;
+  background-color: var(--btn-bg);
+  color: var(--btn-color);
+}
+.ex-btn--danger {
+  --btn-bg: #f00;
+  --btn-border-color: #f00;
+}
+.ex-btn--ghost {
+  --btn-bg: #fff;
+  --btn-color:#2563eb;
 }/*# sourceMappingURL=style.css.map */
